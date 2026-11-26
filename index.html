@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shree Guru College Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="guru.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img class="brand-logo" src="logo.png" alt="Shree Guru IND.P.U College of Science Gulbarga">
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <div class="nav-actions">
+        <button class="nav-button" id="bookButton" type="button" title="Download conversation"><span class="nav-icon">▦</span><span>Book</span></button>
+        <button class="nav-button" id="clearButton" type="button"><span class="nav-icon">▣</span><span>Clear</span></button>
+        <button class="nav-button" id="newButton" type="button"><span class="nav-icon">＋</span><span>New</span></button>
+      </div>
+
+      <button class="nav-section" type="button" aria-expanded="false" aria-controls="student-services-menu">
+        <span class="section-label"><span class="nav-icon">♟</span> Student Services</span>
+        <span class="plus">＋</span>
+      </button>
+      <div class="nav-panel" id="student-services-menu" hidden>
+        <button class="nav-link admissions-resource-link" type="button">Admissions</button>
+        <button class="nav-link fees-resource-link" type="button">Fees and scholarships</button>
+        <button class="nav-link nav-link-toggle" type="button" aria-expanded="false" aria-controls="exam-results-menu">
+          <span>Exams and results</span>
+          <span class="nav-submenu-plus">＋</span>
+        </button>
+        <div class="nav-subpanel" id="exam-results-menu" hidden>
+          <button class="nav-link result-resource-link" type="button" data-poster="board-results.png" data-poster-alt="Shree Guru college board exam results poster">12th Board Result</button>
+          <button class="nav-link result-resource-link" type="button" data-poster="board-results.png" data-poster-alt="Shree Guru college KCET results poster" data-result-url="https://www.facebook.com/ShreeGuruIndependentpuCollegeGulbarga/">KCET Result</button>
+        </div>
+        <button class="nav-link" type="button">Attendance</button>
+      </div>
+
+      <button class="nav-section" type="button" aria-expanded="false" aria-controls="learning-menu">
+        <span class="section-label"><span class="nav-icon">▤</span> Learning Resources</span>
+        <span class="plus">＋</span>
+      </button>
+      <div class="nav-panel" id="learning-menu" hidden>
+        <button class="nav-link course-resource-link" type="button">Courses</button>
+        <button class="nav-link library-resource-link" type="button" data-poster="library-study-room.png" data-poster-alt="College library study cubicles and books">Library</button>
+        <button class="nav-link nav-link-toggle" type="button" aria-expanded="false" aria-controls="study-materials-menu">
+          <span>Study materials</span>
+          <span class="nav-submenu-plus">＋</span>
+        </button>
+        <div class="nav-subpanel" id="study-materials-menu" hidden>
+          <a class="nav-link study-resource-link" href="https://sciencelesson.in/Study-Materials/" data-poster="neet-notes-guide.png" data-poster-alt="Journal for NEET Aspirants">NEET Notes</a>
+          <a class="nav-link study-resource-link" href="https://jeenotes.in/" data-poster="jee-notes-guide.png" data-poster-alt="How to Crack IIT JEE Without Coaching">JEE Notes</a>
+        </div>
+      </div>
+
+      <button class="nav-section" type="button" aria-expanded="false" aria-controls="updates-menu">
+        <span class="section-label"><span class="nav-icon">◉</span> Updates &amp; Events</span>
+        <span class="plus">＋</span>
+      </button>
+      <div class="nav-panel" id="updates-menu" hidden>
+        <button class="nav-link result-resource-link" type="button" data-poster="college-map-screenshot.png" data-poster-alt="Google Maps view of Shree Guru Independent PU College" data-result-url="https://www.google.com/maps/place/SHREE+GURU+INDEPENDENT+PU+COLLEGE/@17.2979465,76.8172807,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc8bf0839473471:0x9323a95085841d37!8m2!3d17.2979465!4d76.8198556!16s%2Fg%2F11h23n5y4r?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D">College Map</button>
+        <button class="nav-link calendar-resource-link" type="button" data-poster="upcoming-event.png" data-poster-alt="Shree Guru College event ceremony">Upcoming events</button>
+        <button class="nav-link calendar-resource-link" type="button" data-poster="academic-calendar.png" data-poster-alt="Gulbarga University academic calendar notification">Academic calendar</button>
+      </div>
+
+      <button class="nav-section" type="button" aria-expanded="false" aria-controls="feedback-menu">
+        <span class="section-label"><span class="nav-icon">▣</span> Feedback</span>
+        <span class="plus">＋</span>
+      </button>
+      <div class="nav-panel" id="feedback-menu" hidden>
+        <button class="nav-link feedback-resource-link" type="button">Share feedback</button>
+        <button class="nav-link report-resource-link" type="button">Report a problem</button>
+      </div>
+
+      <button class="save-button" id="saveUpdatesButton" type="button"><span>▣</span><span>Save Updates</span></button>
+      <p class="nav-status" id="navStatus" role="status" aria-live="polite"></p>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <section class="hero">
+      <div class="hero-title">
+        <p class="eyebrow">SHREE GURU COLLEGE</p>
+        <h1>WELCOME TO<br><strong>College Chatbot</strong></h1>
+        <p class="subtitle">Shree Guru College <span class="spark">✦</span></p>
+      </div>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <button id="searchButton" class="search-icon" type="button" aria-label="Search">⌕</button>
+          <input id="chatInput" type="text" placeholder="Search anything... (e.g. Exam Schedule, Attendance)">
+          <button id="sendButton" class="send-button" aria-label="Send message">➜</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat-card" id="chatCard">
+      <div id="chatMessages">
+        <div class="welcome-message">
+          <span class="wave">👋</span>
+          <strong>New chat started! How can I help you?</strong>
+        </div>
+        <div class="chat-divider"></div>
+        <p class="chat-hint">Ask the College Chatbot anything about your university.</p>
+      </div>
+      <div class="resource-viewer" id="resourceViewer" aria-label="Study notes website" hidden>
+        <div class="resource-viewer-header">
+          <strong id="resourceTitle">Study Notes</strong>
+          <button class="resource-back" id="backToChatButton" type="button">← Back to chat</button>
+        </div>
+        <div class="resource-content">
+          <iframe id="resourceFrame" title="Study materials"></iframe>
+          <img id="resourcePoster" alt="Study resource poster" hidden>
+          <div class="course-menu" id="coursesMenu" hidden>
+            <button class="course-choice" type="button" data-course="Computer Science">Computer Science</button>
+            <button class="course-choice" type="button" data-course="Electronics">Electronics</button>
+            <button class="course-choice" type="button" data-course="Statistics">Statistics</button>
+          </div>
+          <div class="course-menu" id="courseDetails" hidden>
+            <button class="course-choice" id="courseNotesButton" type="button">Notes</button>
+          </div>
+          <p class="course-note-placeholder" id="courseNotePlaceholder" hidden></p>
+          <form class="feedback-content" id="feedbackContent" hidden>
+            <fieldset class="feedback-rating">
+              <legend>How would you rate your chat experience?</legend>
+              <div class="feedback-stars" aria-label="Rating">
+                <button class="feedback-star" type="button" aria-label="1 star" aria-pressed="false" data-rating="1">★</button>
+                <button class="feedback-star" type="button" aria-label="2 stars" aria-pressed="false" data-rating="2">★</button>
+                <button class="feedback-star" type="button" aria-label="3 stars" aria-pressed="false" data-rating="3">★</button>
+                <button class="feedback-star" type="button" aria-label="4 stars" aria-pressed="false" data-rating="4">★</button>
+                <button class="feedback-star" type="button" aria-label="5 stars" aria-pressed="false" data-rating="5">★</button>
+              </div>
+            </fieldset>
+            <label class="feedback-comment-label" for="feedbackComment">Comments (optional)</label>
+            <textarea id="feedbackComment" maxlength="1000" placeholder="Tell us what went well or what we can improve."></textarea>
+            <p class="feedback-privacy">Feedback is saved only in this browser; it isn't sent to the college.</p>
+            <p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></p>
+            <button class="feedback-submit" type="submit">Submit feedback</button>
+          </form>
+          <form class="feedback-content" id="problemReportContent" hidden>
+            <label class="feedback-comment-label" for="problemCategory">Problem type</label>
+            <select id="problemCategory" required>
+              <option value="" selected disabled>Choose a problem type</option>
+              <option value="chatbot">Chatbot response</option>
+              <option value="information">Incorrect college information</option>
+              <option value="website">Website or navigation</option>
+              <option value="other">Other</option>
+            </select>
+            <label class="feedback-comment-label" for="problemDescription">Describe the problem</label>
+            <textarea id="problemDescription" maxlength="2000" placeholder="Please describe what happened." required></textarea>
+            <p class="feedback-privacy">Your report is saved only in this browser; it isn't sent to the college.</p>
+            <p class="feedback-status" id="problemReportStatus" role="status" aria-live="polite"></p>
+            <button class="feedback-submit" type="submit">Submit report</button>
+          </form>
+          <div class="admissions-content" id="admissionsContent" hidden>
+            <ol>
+              <li><strong>Check eligibility:</strong> Confirm completion of 10th standard (for PU) or 10+2 / 2nd PUC (for UG degree courses).</li>
+              <li><strong>Submit application:</strong> Obtain and fill out the form (online or at the admission office) with accurate academic and personal details.</li>
+              <li><strong>Merit review &amp; verification:</strong> Wait for merit shortlisting, then submit original certificates/documents for verification.</li>
+              <li><strong>Pay fees &amp; enroll:</strong> Pay the admission fee before the deadline to confirm enrollment.</li>
+            </ol>
+          </div>
+          <div class="fees-content" id="feesContent" hidden>
+            <p><strong>Shree Guru Independent PU College of Science:</strong> Listed PUC Physics, Chemistry, Maths &amp; Biology fees are ₹25,000. Actual fees can vary by academic session and stream.</p>
+            <a class="fee-map-photo" href="https://www.google.com/maps/place/SHREE+GURU+INDEPENDENT+PU+COLLEGE/@17.2979465,76.8172807,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc8bf0839473471:0x9323a95085841d37!8m2!3d17.2979465!4d76.8198556!16s%2Fg%2F11h23n5y4r?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
+              <img src="college-map-photo.jpg" alt="Photo of Shree Guru Independent PU College from Google Maps">
+              <span>View college on Google Maps</span>
+            </a>
+          </div>
+        </div>
+        <p class="resource-fallback" id="resourceFallback">For the full website, <a id="resourceFallbackLink" href="https://sciencelesson.in/Study-Materials/" target="_blank" rel="noopener noreferrer">open it in a new tab</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const input = document.getElementById('chatInput');
+    const sendButton = document.getElementById('sendButton');
+    const searchButton = document.getElementById('searchButton');
+    const chatMessages = document.getElementById('chatMessages');
+    const resourceViewer = document.getElementById('resourceViewer');
+    const resourceFrame = document.getElementById('resourceFrame');
+    const resourcePoster = document.getElementById('resourcePoster');
+    const coursesMenu = document.getElementById('coursesMenu');
+    const courseDetails = document.getElementById('courseDetails');
+    const courseNotePlaceholder = document.getElementById('courseNotePlaceholder');
+    const feedbackContent = document.getElementById('feedbackContent');
+    const problemReportContent = document.getElementById('problemReportContent');
+    const admissionsContent = document.getElementById('admissionsContent');
+    const feesContent = document.getElementById('feesContent');
+    const resourceBackButton = document.getElementById('backToChatButton');
+    const navStatus = document.getElementById('navStatus');
+    const initialChat = chatMessages.innerHTML;
+    const electronicsNotesUrl = 'https://www.scribd.com/document/731173941/Semiconductor-Electronics-Class-12-Notes';
+    let courseStage = null;
+    let activeCourse = '';
+
+    function sendMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+
+      chatMessages.hidden = false;
+      closeResourceViewer();
+      const userMessage = document.createElement('div');
+      userMessage.className = 'user-message';
+      userMessage.textContent = text;
+      chatMessages.appendChild(userMessage);
+      input.value = '';
+
+      const response = document.createElement('div');
+      response.className = 'bot-message';
+      response.textContent = 'I can help you with that. Please tell me more about what you need.';
+      chatMessages.appendChild(response);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function resetChat() {
+      chatMessages.innerHTML = initialChat;
+      chatMessages.hidden = false;
+      closeResourceViewer();
+      input.value = '';
+      input.focus();
+    }
+
+    function closeResourceViewer() {
+      resourceViewer.hidden = true;
+      resourceFrame.removeAttribute('src');
+      resourceFrame.hidden = false;
+      resourcePoster.hidden = true;
+      coursesMenu.hidden = true;
+      courseDetails.hidden = true;
+      courseNotePlaceholder.hidden = true;
+      feedbackContent.hidden = true;
+      problemReportContent.hidden = true;
+      admissionsContent.hidden = true;
+      feesContent.hidden = true;
+      document.getElementById('resourceFallback').hidden = true;
+      resourceBackButton.textContent = 'Back to chat';
+      courseStage = null;
+      activeCourse = '';
+    }
+
+    function clearResourceContent() {
+      resourceFrame.removeAttribute('src');
+      resourceFrame.hidden = true;
+      resourcePoster.hidden = true;
+      coursesMenu.hidden = true;
+      courseDetails.hidden = true;
+      courseNotePlaceholder.hidden = true;
+      feedbackContent.hidden = true;
+      problemReportContent.hidden = true;
+      admissionsContent.hidden = true;
+      feesContent.hidden = true;
+      document.getElementById('resourceFallback').hidden = true;
+    }
+
+    function openResourceViewer(title, url, poster, posterAlt) {
+      closeResourceViewer();
+      document.getElementById('resourceTitle').textContent = title;
+      resourceViewer.setAttribute('aria-label', `${title} resource`);
+      const fallback = document.getElementById('resourceFallback');
+      const fallbackLink = document.getElementById('resourceFallbackLink');
+      fallback.hidden = !url;
+
+      if (url) {
+        fallbackLink.href = url;
+        fallbackLink.textContent = `open ${title} in a new tab`;
+      }
+
+      if (poster) {
+        resourceFrame.removeAttribute('src');
+        resourceFrame.hidden = true;
+        resourcePoster.src = poster;
+        resourcePoster.alt = posterAlt || title;
+        resourcePoster.hidden = false;
+      } else {
+        resourcePoster.hidden = true;
+        resourceFrame.hidden = false;
+        resourceFrame.title = `${title} website`;
+        resourceFrame.src = url;
+      }
+
+      chatMessages.hidden = true;
+      resourceBackButton.textContent = 'Back to chat';
+      resourceViewer.hidden = false;
+    }
+
+    function showCourses() {
+      closeResourceViewer();
+      clearResourceContent();
+      courseStage = 'courses';
+      document.getElementById('resourceTitle').textContent = 'Courses';
+      resourceViewer.setAttribute('aria-label', 'Course selection');
+      resourceBackButton.textContent = 'Back to chat';
+      coursesMenu.hidden = false;
+      chatMessages.hidden = true;
+      resourceViewer.hidden = false;
+    }
+
+    function showAdmissions() {
+      closeResourceViewer();
+      clearResourceContent();
+      document.getElementById('resourceTitle').textContent = 'Admissions';
+      resourceViewer.setAttribute('aria-label', 'Admission information');
+      admissionsContent.hidden = false;
+      chatMessages.hidden = true;
+      resourceViewer.hidden = false;
+    }
+
+    function showFees() {
+      closeResourceViewer();
+      clearResourceContent();
+      document.getElementById('resourceTitle').textContent = 'Fees and scholarships';
+      resourceViewer.setAttribute('aria-label', 'College fee information');
+      feesContent.hidden = false;
+      chatMessages.hidden = true;
+      resourceViewer.hidden = false;
+    }
+
+    function showFeedback() {
+      closeResourceViewer();
+      clearResourceContent();
+      document.getElementById('resourceTitle').textContent = 'Share feedback';
+      resourceViewer.setAttribute('aria-label', 'Feedback form');
+      feedbackContent.hidden = false;
+      chatMessages.hidden = true;
+      resourceViewer.hidden = false;
+    }
+
+    function showProblemReport() {
+      closeResourceViewer();
+      clearResourceContent();
+      document.getElementById('resourceTitle').textContent = 'Report a problem';
+      resourceViewer.setAttribute('aria-label', 'Problem report form');
+      problemReportContent.hidden = false;
+      chatMessages.hidden = true;
+      resourceViewer.hidden = false;
+    }
+
+    function showCourseDetails(course) {
+      clearResourceContent();
+      activeCourse = course;
+      courseStage = 'subject';
+      document.getElementById('resourceTitle').textContent = course;
+      resourceViewer.setAttribute('aria-label', `${course} course`);
+      resourceBackButton.textContent = 'Back to courses';
+      courseDetails.hidden = false;
+    }
+
+    function showCourseNotes() {
+      clearResourceContent();
+      courseStage = 'notes';
+      document.getElementById('resourceTitle').textContent = `${activeCourse} Notes`;
+      resourceViewer.setAttribute('aria-label', `${activeCourse} notes`);
+      resourceBackButton.textContent = `Back to ${activeCourse}`;
+
+      if (activeCourse === 'Electronics') {
+        resourceFrame.title = 'Electronics notes';
+        resourceFrame.src = electronicsNotesUrl;
+        resourceFrame.hidden = false;
+        const fallbackLink = document.getElementById('resourceFallbackLink');
+        fallbackLink.href = electronicsNotesUrl;
+        fallbackLink.textContent = 'open Electronics Notes in a new tab';
+        document.getElementById('resourceFallback').hidden = false;
+        return;
+      }
+
+      courseNotePlaceholder.textContent = `${activeCourse} notes have not been added yet.`;
+      courseNotePlaceholder.hidden = false;
+    }
+
+    document.querySelectorAll('.feedback-star').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.feedback-star').forEach((star) => {
+          star.setAttribute('aria-pressed', String(star === button));
+          star.classList.toggle('is-selected', Number(star.dataset.rating) <= Number(button.dataset.rating));
+        });
+        document.getElementById('feedbackStatus').textContent = '';
+      });
+    });
+
+    feedbackContent.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const selectedRating = document.querySelector('.feedback-star[aria-pressed="true"]');
+      const feedbackStatus = document.getElementById('feedbackStatus');
+
+      if (!selectedRating) {
+        feedbackStatus.textContent = 'Please choose a star rating before submitting.';
+        return;
+      }
+
+      const feedback = {
+        rating: Number(selectedRating.dataset.rating),
+        comment: document.getElementById('feedbackComment').value.trim(),
+        submittedAt: new Date().toISOString()
+      };
+
+      try {
+        localStorage.setItem('shreeGuruFeedback', JSON.stringify(feedback));
+      } catch (error) {
+        feedbackStatus.textContent = 'Could not save your feedback in this browser.';
+        return;
+      }
+
+      feedbackContent.reset();
+      document.querySelectorAll('.feedback-star').forEach((star) => {
+        star.setAttribute('aria-pressed', 'false');
+        star.classList.remove('is-selected');
+      });
+      feedbackStatus.textContent = 'Thank you! Your feedback was saved in this browser.';
+    });
+
+    problemReportContent.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const reportStatus = document.getElementById('problemReportStatus');
+      const report = {
+        category: document.getElementById('problemCategory').value,
+        description: document.getElementById('problemDescription').value.trim(),
+        submittedAt: new Date().toISOString()
+      };
+
+      try {
+        localStorage.setItem('shreeGuruProblemReport', JSON.stringify(report));
+      } catch (error) {
+        reportStatus.textContent = 'Could not save your report in this browser.';
+        return;
+      }
+
+      problemReportContent.reset();
+      reportStatus.textContent = 'Thank you! Your report was saved in this browser.';
+    });
+
+    function chatTranscript() {
+      return Array.from(chatMessages.querySelectorAll('.user-message, .bot-message'))
+        .map((message) => message.textContent)
+        .join('\n\n');
+    }
+
+    document.querySelectorAll('.study-resource-link').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        openResourceViewer(link.textContent.trim(), link.href, link.dataset.poster, link.dataset.posterAlt);
+      });
+    });
+
+    document.getElementById('backToChatButton').addEventListener('click', () => {
+      if (courseStage === 'notes') {
+        showCourseDetails(activeCourse);
+        return;
+      }
+      if (courseStage === 'subject') {
+        showCourses();
+        return;
+      }
+      closeResourceViewer();
+      chatMessages.hidden = false;
+    });
+
+    document.querySelectorAll('.course-choice[data-course]').forEach((button) => {
+      button.addEventListener('click', () => {
+        showCourseDetails(button.dataset.course);
+      });
+    });
+
+    document.getElementById('courseNotesButton').addEventListener('click', showCourseNotes);
+
+    document.getElementById('bookButton').addEventListener('click', () => {
+      const transcript = chatTranscript();
+      if (!transcript) {
+        navStatus.textContent = 'There are no messages to download yet.';
+        return;
+      }
+
+      const file = new Blob([transcript], { type: 'text/plain' });
+      const downloadUrl = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = 'shree-guru-chat.txt';
+      link.hidden = true;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+      navStatus.textContent = 'Conversation downloaded.';
+    });
+
+    document.getElementById('clearButton').addEventListener('click', () => {
+      resetChat();
+      navStatus.textContent = 'Conversation cleared.';
+    });
+
+    document.getElementById('newButton').addEventListener('click', () => {
+      resetChat();
+      navStatus.textContent = 'New chat started.';
+    });
+
+    document.querySelectorAll('.nav-section').forEach((section) => {
+      section.addEventListener('click', () => {
+        const panel = document.getElementById(section.getAttribute('aria-controls'));
+        const willOpen = section.getAttribute('aria-expanded') !== 'true';
+
+        document.querySelectorAll('.nav-section').forEach((otherSection) => {
+          otherSection.setAttribute('aria-expanded', 'false');
+          otherSection.classList.remove('active');
+          document.getElementById(otherSection.getAttribute('aria-controls')).hidden = true;
+          otherSection.querySelector('.plus').textContent = '＋';
+        });
+
+        section.setAttribute('aria-expanded', String(willOpen));
+        section.classList.toggle('active', willOpen);
+        panel.hidden = !willOpen;
+        section.querySelector('.plus').textContent = willOpen ? '−' : '＋';
+      });
+    });
+
+    document.querySelectorAll('button.nav-link').forEach((link) => {
+      if (link.classList.contains('nav-link-toggle')) {
+        link.addEventListener('click', () => {
+          const submenu = document.getElementById(link.getAttribute('aria-controls'));
+          const willOpen = link.getAttribute('aria-expanded') !== 'true';
+          link.setAttribute('aria-expanded', String(willOpen));
+          submenu.hidden = !willOpen;
+          link.querySelector('.nav-submenu-plus').textContent = willOpen ? '−' : '＋';
+        });
+        return;
+      }
+
+      if (link.classList.contains('library-resource-link')) {
+        link.addEventListener('click', () => {
+          openResourceViewer(link.textContent.trim(), '', link.dataset.poster, link.dataset.posterAlt);
+        });
+        return;
+      }
+
+      if (link.classList.contains('course-resource-link')) {
+        link.addEventListener('click', showCourses);
+        return;
+      }
+
+      if (link.classList.contains('admissions-resource-link')) {
+        link.addEventListener('click', showAdmissions);
+        return;
+      }
+
+      if (link.classList.contains('fees-resource-link')) {
+        link.addEventListener('click', showFees);
+        return;
+      }
+
+      if (link.classList.contains('feedback-resource-link')) {
+        link.addEventListener('click', showFeedback);
+        return;
+      }
+
+      if (link.classList.contains('report-resource-link')) {
+        link.addEventListener('click', showProblemReport);
+        return;
+      }
+
+      if (link.classList.contains('result-resource-link')) {
+        link.addEventListener('click', () => {
+          openResourceViewer(
+            link.textContent.trim(),
+            link.dataset.resultUrl || '',
+            link.dataset.poster,
+            link.dataset.posterAlt
+          );
+        });
+        return;
+      }
+
+      if (link.classList.contains('calendar-resource-link')) {
+        link.addEventListener('click', () => {
+          openResourceViewer(link.textContent.trim(), '', link.dataset.poster, link.dataset.posterAlt);
+        });
+        return;
+      }
+
+      link.addEventListener('click', () => {
+        input.value = `Tell me about ${link.textContent.toLowerCase()}.`;
+        sendMessage();
+        input.focus();
+      });
+    });
+
+    document.getElementById('saveUpdatesButton').addEventListener('click', () => {
+      try {
+        localStorage.setItem('shreeGuruSavedConversation', chatTranscript());
+        navStatus.textContent = 'Conversation saved in this browser.';
+      } catch (error) {
+        navStatus.textContent = 'Could not save the conversation in this browser.';
+      }
+    });
+
+    sendButton.addEventListener('click', sendMessage);
+    searchButton.addEventListener('click', sendMessage);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>
